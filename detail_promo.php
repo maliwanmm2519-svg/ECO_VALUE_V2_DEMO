@@ -14,17 +14,16 @@ $id = $_GET['id'] ?? '';
             box-sizing: border-box;
         }
         body {
-            background: transparent;
+            background: #00000000;
             margin: 0;
             padding: 15px 0;
         }
         .container {
             width: 95%;
-            max-width: 1250px;
+            max-width: 1450px;
             margin: 0 auto;
         }
         .gallery {
-            display: flex;
             flex-direction: column;
             gap: 30px;
             width: 100%;
@@ -32,13 +31,11 @@ $id = $_GET['id'] ?? '';
         .promo-card {
             margin-top: 65px;
             display: flex;
-            flex-direction: row;
-            justify-content: flex-start;
             width: 100%;
             height: 55vh;
             background-color: #ffffff;
             border-radius: 8px;
-            border-right: 6px solid #035968;
+            border-right: 4px solid #035968;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
             overflow: hidden;
             transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -48,16 +45,13 @@ $id = $_GET['id'] ?? '';
             box-shadow: 0 8px 22px rgba(3, 66, 40, 0.15);
         }
         .promo-img-box {
-            width: 320px;
-            min-height: 170px;
-            flex-shrink: 0;
+            width: 380px;
             background-color: #f1f5f9;
         }
         .promo-img-box img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
-            display: block;
+
         }
         .promo-content {
             flex: 1;

@@ -1,6 +1,18 @@
-<?php
-include("config.php");
-$id = $_GET['id'] ?? '';
+<?php include("config.php");
+
+$id = $_GET['id'] ?? ''; 
+
+if(isset($_GET['delete'])){
+    $id = $_GET['delete'];
+    $sql = "DELETE FROM reports WHERE id = ?";
+    $res = $conn->prepare($sql);
+    $res->execute([$id]);
+    
+    echo"<script>
+    alert('ลบสำเร็จ');
+    window.location='show_report.php';
+    </script>";
+}  
 ?>
 <!DOCTYPE html>
 <html lang="th">
@@ -80,6 +92,7 @@ $id = $_GET['id'] ?? '';
 
 <div class="container-fluid"> 
     <div class="gallery">
+        <form action="" mothod="POST">
          <?php
         $sql = "SELECT * FROM reports WHERE id ='".$_GET['id']."'";
         $res = $conn->query("$sql");
@@ -93,17 +106,19 @@ $id = $_GET['id'] ?? '';
                 <div class="promo-content">
                     <div>
                         <h4><?php echo htmlspecialchars($arr['name']); ?></h4>
-                        <p class="tag"><?php echo nl2br(htmlspecialchars($arr['detail'])); ?></p>
+                        <p class="tag"><?php echo htmlspecialchars($arr['detail']); ?></p>
                     </div>
 
                         <div>
                             <a href="show_report.php" class="btn btn-secondary btn-sm px-3">← ย้อนกลับ</a>
+                            <a href="?delete=<?php echo $arr['id'];?>" class="btn btn-solid theme-danger" onclick="return confirm('คุณแน่ใจว่าต้องการลบข้อมูลบัญชีผู้ใช้รายนี้หรือไม่!');">ลบ</a>
                         </div>
                 </div>
             </div>
         <?php
         }
         ?>
+        </form>
     </div>
 </div>
 

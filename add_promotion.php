@@ -80,7 +80,7 @@ if(isset($_GET['delete'])){
     <div class="container-fluid">
             <div class="card-box">
                 <div class="md-9">
-                    <center><h1 class="logo fw-bold">ECO VALUE</h1></center>
+                    <center><h1 class="logo fw-bold">PROMOTIONS</h1></center>
 
                 <form action="" method="POST" enctype="multipart/form-data">
                 

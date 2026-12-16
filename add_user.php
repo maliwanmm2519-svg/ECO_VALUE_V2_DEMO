@@ -79,6 +79,7 @@ if(isset($_GET['delete'])){
             background: 0.18s ease;
             box-shadow: 0.18s ease;
             width: 80px;
+            margin-left: 12%;
         }
         .btn-anim:hover{
             transform: translateY(-4px);
@@ -95,7 +96,6 @@ if(isset($_GET['delete'])){
     <div class="container-fluid">
             <div class="card-box">
                 <div class="md-9">
-                    <center><h1 class="logo fw-bold">ECO VALUE</h1></center>
 
                 <form action="" method="POST">
                 
@@ -142,15 +142,13 @@ if(isset($_GET['delete'])){
                         <input type="text" class="form-control" name="phone" placeholder="&nbsp; เบอร์โทร (Phone-number)" required>
                     </div>
                 </div><br>
-
-                
-                <div class="mb-4">
+            </center>
+             <div class="mb-4">
                     <label for="submit" class="col-2 col-form-label"></label>
                     <div class="col-8">
                         <input type="submit" class="btn-solid btn-anim" name="add_user" style="background: #e4e4e4;" value="ยืนยัน">&nbsp;&nbsp;&nbsp;&nbsp;
                     </div>
                 </div>
-            </center>
             </form>
             <hr>
 
