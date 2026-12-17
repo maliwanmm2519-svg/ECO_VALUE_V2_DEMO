@@ -1,6 +1,6 @@
 <?php
 session_start();
-include('config.php');
+include("config.php");
 
 if(isset($_POST['login_user'])){
     if($_POST['username']){
@@ -19,21 +19,20 @@ if(isset($_POST['login_user'])){
                 $_SESSION['status'] = 'on';
                 header("Location:index_user.php");
                 exit();
-            } else {
-                echo "<script>alert('บัญชีของคุณถูกระงับการใช้งาน!');
+            }
+            else{
+                echo "<script>alert('บัญชีผู้ใช้ของคุณถูกระงับการใช้งานในขณะนี้ กรุณาลองใหม่อีกครั้งในภายหลัง');
                 window.location='login_user.php';
                 </script>";
                 exit();
             }
         }
-        
     }
-    echo "<script>alert('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง!');
+    echo "<script>alert('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้องกรุณาลองใหม่อีกครั้ง!');
     window.location='login_user.php';
     </script>";
 }
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>

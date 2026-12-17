@@ -1,13 +1,12 @@
 <?php
 session_start();
 include("config.php");
-
 if(isset($_POST['reset_password'])){
     $username = trim($_POST['username']);
     $email = trim($_POST['email']);
     $new_pass = trim($_POST['new_password']);
 
-    $stmt = $conn->prepare("SELECT * FROM user WHERE username = :un AND email = :em");
+    $stmt = $comm->prepare("SELECT * FROM user WHERE username = :un AND email = :em");
     $stmt->execute([
         ':un' => $username,
         ':em' => $email
@@ -17,24 +16,24 @@ if(isset($_POST['reset_password'])){
     if($row){
         $stmt_update = $conn->prepare("UPDATE user SET password = :pa WHERE id = :id");
         $stmt_update->execute([
-            ':pa' => $new_pass,
+            ':un' => $new_pass,
             ':id' => $row['id']
         ]);
 
         if($row['role'] === 'admin'){
-            echo "<script>alert('รีเซ็ทรหัสผ่านสำเร็จ!');
+            echo "<script>alert('รีเซ็ทรหัสผ่านสำเร็จเเล้ว กรุณาเข้าสู่ระบบอีกครั้ง!');
             window.location='login_admin.php';
             </script>";
         }
         else{
-            echo "<script>alert('รีเซ็ทรหัสผ่านสำเร็จ!');
+            echo "<script>alert('รีเซ็ทรหัสผ่านสำเร็จเเล้ว กรุณาเข้าสู่ระบบอีกครั้ง!');
             window.location='login_user.php';
             </script>";
         }
         exit();
     }
     else{
-        echo "<script>alert('ไม่พบชื่อผู้ใช้นี้อยู่ในระบบ กรุณาตรวจสอบความถูกต้องของข้อมูล เเละลองใหม่อีกครั้ง!');
+        echo "<script>alert('ไม่พบชื่อผู้ใช้หรืออีเมลนี้อยู่ในระบบ กรุณาตรวจสอบความถูกต้องเเละลองใหม่อีกครั้ง');
             window.history.back();
             </script>";
     }

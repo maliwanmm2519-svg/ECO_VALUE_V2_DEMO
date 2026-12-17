@@ -1,6 +1,6 @@
 <?php 
 session_start();
-if(!isset($_SESSION['id'])){
+if(!isset($_SESSION['role']) || $_SESSION['role'] !== 'user'){
     header("Location:login_user.php");
     exit();
 }
@@ -82,7 +82,7 @@ $row = $res->fetch();
         <aside class="glass sidebar p-3 rounded-4" style="width: 230px; overflow-y: auto;">
             <hr>
                 <center>
-                    <h6 class="fw-bold">WORKSPACE</h6>
+                    <h6 class="fw-bold" style="font-size: 30px; color: #001c46;">MENU</h6>
                 </center>
 
             <hr>

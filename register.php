@@ -4,13 +4,13 @@ include("config.php");
 if(isset($_POST['submit'])){
     $username = trim($_POST['username']);
     $password = trim($_POST['password']);
-    $confirm_password = trim($_POST['confirm_password']);
+    $comfirm_password = trim($_POST['comfirm_password']);
     $fullname = trim($_POST['fullname']);
     $email = trim($_POST['email']);
     $phone = trim($_POST['phone']);
 
-    if($password !== $confirm_password){
-        echo "<script>alert('รหัสผ่านไม่ตรงกันกรุณากรอกรหัสผ่านใหม่อีกครั้ง');
+    if($password !== $comfirm_password){
+        echo "<script>alert('รหัสผ่านไม่ตรงกันกรุณาลองใหม่อีกครั้ง');
         window.history.back();
         </script>";
         exit();
@@ -19,11 +19,11 @@ if(isset($_POST['submit'])){
     $chk_user = $conn->prepare("SELECT * FROM user WHERE username = ?");
     $chk_user->execute([$username]);
 
-    $chk_submit = $conn->prepare("SELECT * FROM submit_user WHERE username = ?");
-    $chk_submit->execute([$username]);
+    $chk_submi = $conn->prepare("SELECT * FROM submit_user WHERE username = ?");
+    $chk_submi->execute([$username]);
 
-    if($chk_user->fetch() || $chk_submit->fetch()){
-        echo "<script>alert('ชื่อผู้ใช้นี้มีคนใช้เเล้ว หรือได้ทำการสมัครสมาชิกมาเเล้ว กรุณาตรวจสอบความถูกต้องของข้อมูล เเละลองใหม่อีกครั้งในชื่ออื่น');
+    if($chk_user->fetch() || $chk_submi->fetch()){
+        echo "<script>alert('ชื่อผู้ใช้นี้มีอยู่ในระบบ หรือได้ทำการสมัครสมาชิกเรียบร้อยเเล้ว กรุณาตรวจสอบข้อมูล เเละลองใหม่ในชื่ออื่น');
         window.history.back();
         </script>";
         exit();
@@ -33,7 +33,7 @@ if(isset($_POST['submit'])){
                           VALUES(?, ?, ?, ?, ?, NOW())");
     $stmt->execute([$username, $password, $fullname, $email, $phone]);
 
-    echo "<script>alert('บันทึกข้อมูลการสมัครสมาชิกสำเร็จ โปรดรอการอนุมัติจากผู้ดูเเลระบบ');
+    echo "<script>alert('บันทึกข้อมูลการสมัครสมาชิกสำเร็จ กรุณารอการอนุมัติจากผู้ดูเเลระบบ');
     window.location='login_user.php';
     </script>";
     exit();

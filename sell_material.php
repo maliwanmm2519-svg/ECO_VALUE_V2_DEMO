@@ -130,15 +130,29 @@ if($_SERVER['REQUEST_METHOD'] == 'GET'){
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ขายสินค้า</title>
     <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
+    <style>
+        .card{
+            border: 1px solid white;
+            box-shadow: 0 5px 15px rgba(35, 67, 88, 0.28);
+        }
+        .icon-box{
+            width: 40px;
+            height: 40px;
+            font-size: 24px;
+        }
+    </style>
 </head>
 <body>
 
-    <div class="container-fluid p-3">
-        <div class="card shadow rounded-4 p-4">
-
-            <h2>ขายสินค้า</h2>
+    <div class="container-fluid p-4">
+        <div class="mb-3">
+            <h2 class="fw-bold">ขายสินค้า</h2>
             <hr>
+        </div>
+        <div class="card shadow rounded-6 p-4">
 
+            <h4 class="fw-bold">เลือกประเภทสินค้าที่ต้องการขาย</h4>
+            <hr>
             <form method="POST">
 
                 <table class="table table-hover text-center">
@@ -177,7 +191,6 @@ if($_SERVER['REQUEST_METHOD'] == 'GET'){
                                     name="weight[<?php echo $row_material['id']; ?>]"
                                     class="form-control"
                                     min="0"
-                                    max="<?php echo $row_material['weight']; ?>"
                                     step="0.01"
                                     value="<?php echo htmlspecialchars($_POST['weight'][$row_material['id']] ?? ''); ?>">
                             </td>
@@ -189,10 +202,11 @@ if($_SERVER['REQUEST_METHOD'] == 'GET'){
                     </tbody>
 
                 </table>
-
-                <button type="submit" name="calculate" class="btn-solid theme-success">คำนวณ</button>
-
-                <a href="sell_material.php" class="btn-solid theme-danger">ล้าง</a>
+                
+            <div class="d-flex align-items-center flex-column gap-3 mb-3 mt-4">
+                <button type="submit" name="calculate" class="btn-solid theme-success" style="width: 25%;">คำนวณ</button>
+                <a href="sell_material.php" class="btn-solid theme-danger" style="width: 25%;">ล้าง</a>
+            </div>
 
 
             </form>
@@ -203,7 +217,7 @@ if($_SERVER['REQUEST_METHOD'] == 'GET'){
     <?php if(!empty($all_item)): ?>
 
     <div class="container-fluid p-3">
-        <div class="card shadow rounded-4 p-4">
+        <div class="card shadow rounded-6 p-4">
 
             <h2>สรุปรายการขาย</h2>
             <hr>
@@ -253,31 +267,84 @@ if($_SERVER['REQUEST_METHOD'] == 'GET'){
 
                 <div class="row text-center mb-3">
 
-                    <div class="col-md-3">
-                        <h5>น้ำหนักรวม</h5>
-                        <h3><?php echo number_format($total_weight,2); ?></h3>
+            <div class="card rounded-6 p-4 mt-3"  style="flex: 1;">
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="icon-box rounded-3 d-flex align-items-center justify-content-center" style="background: #EB0015">⚖️</div>
+                        <div class="fw-bold">จำนวนสินค้า</div>
                     </div>
 
-                    <div class="col-md-3">
-                        <h5>ยอดเงินทั้งหมด</h5>
-                        <h3><?php echo number_format($total_price,2); ?></h3>
-                    </div>
-
-                    <div class="col-md-3">
-                        <h5>ต้นทุนทั้งหมด</h5>
-                        <h3><?php echo number_format($total_cost,2); ?></h3>
-                    </div>
-
-                    <div class="col-md-3">
-                        <h5>กำไรทั้งหมด</h5>
-                        <h3><?php echo number_format($total_profit,2); ?></h3>
+                    <div class="text-center" style="margin-right: 30px;">
+                        <h2 class="fw-bold" style="color: #EB0015"><?php echo number_format($total_weight,2); ?></h2>
+                        <small class="fw-bold">กิโลกรัม</small>
                     </div>
 
                 </div>
 
-                <button type="submit" name="submit" class="btn-solid theme-success">ยืนยัน</button>
+                <div class="rounded-pill" style="background: #EB0015; height: 4px;"></div>
+            </div>
 
-                <a href="sell_material.php" class="btn-solid theme-danger">ยกเลิก</a>
+            <div class="card rounded-6 p-4"  style="flex: 1;">
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="icon-box rounded-3 d-flex align-items-center justify-content-center" style="background: #1976D2">💰</div>
+                        <div class="fw-bold">จำนวนเงิน</div>
+                    </div>
+
+                    <div class="text-center" style="margin-right: 30px;">
+                        <h2 class="fw-bold" style="color: #1976D2"><?php echo number_format($total_price,2); ?></h2>
+                        <small class="fw-bold">บาท</small>
+                    </div>
+
+                </div>
+
+                <div class="rounded-pill" style="background: #1976D2; height: 4px;"></div>
+            </div>
+
+            <div class="card rounded-6 p-4"  style="flex: 1;">
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="icon-box rounded-3 d-flex align-items-center justify-content-center" style="background: #00B050">🪙</div>
+                        <div class="fw-bold">ต้นทุน</div>
+                    </div>
+
+                    <div class="text-center" style="margin-right: 30px;">
+                        <h2 class="fw-bold" style="color: #00B050"><?php echo number_format($total_cost,2);?></h2>
+                        <small class="fw-bold">บาท</small>
+                    </div>
+
+                </div>
+
+                <div class="rounded-pill" style="background: #00B050; height: 4px;"></div>
+            </div>
+
+            <div class="card rounded-6 p-4"  style="flex: 1;">
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="icon-box rounded-3 d-flex align-items-center justify-content-center" style="background: #FFC71F">💵</div>
+                        <div class="fw-bold">กำไรที่ได้รับ</div>
+                    </div>
+
+                    <div class="text-center" style="margin-right: 30px;">
+                        <h2 class="fw-bold" style="color: #FFC71F"><?php echo number_format($total_profit,2);?></h2>
+                        <small class="fw-bold">บาท</small>
+                    </div>
+
+                </div>
+
+                <div class="rounded-pill" style="background: #FFC71F; height: 4px;"></div>
+            </div>
+
+                </div>
+
+            <div class="d-flex flex-column align-items-center gap-3 mt-4">
+                <button type="submit" name="submit" class="btn-solid theme-success" style="width: 25%;">ยืนยัน</button>
+                <a href="sell_material.php" class="btn-solid theme-danger" style="width: 25%;">ยกเลิก</a>
+            </div>
 
             </form>
 
