@@ -204,7 +204,7 @@ if($_SERVER['REQUEST_METHOD'] == 'GET'){
                 </table>
                 
             <div class="d-flex align-items-center flex-column gap-3 mb-3 mt-4">
-                <button type="submit" name="calculate" class="btn-solid theme-success" style="width: 25%;">คำนวณ</button>
+                <button type="submit" name="calculate" class="btn-solid theme-primary" style="width: 25%;">คำนวณ</button>
                 <a href="sell_material.php" class="btn-solid theme-danger" style="width: 25%;">ล้าง</a>
             </div>
 
@@ -216,7 +216,7 @@ if($_SERVER['REQUEST_METHOD'] == 'GET'){
 
     <?php if(!empty($all_item)): ?>
 
-    <div class="container-fluid p-3">
+    <div class="container-fluid p-4">
         <div class="card shadow rounded-6 p-4">
 
             <h2>สรุปรายการขาย</h2>

@@ -5,36 +5,6 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
     exit();
 }
 include("config.php");
-if (isset($_GET['export']) && $_GET['export'] === 'excel') {
-    $filename = "users_data_" . date('Y-m-d') . ".csv";
-    header("Content-Type: text/csv; charset=utf-8");
-    header("Content-Disposition: attachment; filename=\"$filename\"");
-
-    $output = fopen("php://output", "w");
-    // ใส่ UTF-8 BOM ป้องกันภาษาไทยเพี้ยนใน Excel
-    fprintf($output, chr(0xEF).chr(0xBB).chr(0xBF));
-
-    // หัวตารางในไฟล์ Excel
-    fputcsv($output, ['ID', 'Username', 'Password', 'ชื่อ-สกุล', 'อีเมล', 'เบอร์โทร', 'Point', 'วันที่สมัคร']);
-
-    $sql_export = "SELECT * FROM user ORDER BY id ASC";
-    $res_export = $conn->query($sql_export);
-    while ($row_ex = $res_export->fetch(PDO::FETCH_ASSOC)) {
-        fputcsv($output, [
-            $row_ex['id'],
-            $row_ex['username'],
-            $row_ex['password'],
-            $row_ex['fullname'],
-            $row_ex['email'],
-            // ใส่ ="..." เพื่อบังคับให้ Excel แสดงเลข 0 นำหน้าเบอร์โทรครบทุกตัว
-            '="' . $row_ex['phone'] . '"',
-            $row_ex['point'] ?? 0,
-            $row_ex['date']
-        ]);
-    }
-    fclose($output);
-    exit();
-}
 
 
 if(isset($_POST['add_user'])){
