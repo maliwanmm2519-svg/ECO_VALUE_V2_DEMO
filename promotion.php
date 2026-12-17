@@ -6,7 +6,7 @@ $pge = $_GET['page'] ?? 0;
 <html>
 <head>
 <meta charset="utf-8">
-<title>eCommerce template By Adobe Dreamweaver</title>
+<title>promotion</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link href="bootstrap/css/eCommerceStyle.css" rel="stylesheet" type="text/css">
 <style>
@@ -24,7 +24,7 @@ $pge = $_GET['page'] ?? 0;
     .offer {
 	font-family: 'Montserrat', sans-serif;
 	clear: both;
-	background: linear-gradient(135deg, #1e4d8a, #2873af);
+	background-image: url('image/pexels-singkham-178541-1108572.jpg');
 	color: rgba(146,146,146,1.00);
 	padding-left: 115px;
 	padding-top: 15px;
@@ -43,44 +43,15 @@ $pge = $_GET['page'] ?? 0;
 	overflow: auto;
 	padding-top: 29px;
 }
-/* Sidebar */
-.content .sidebar {
-	font-family: 'Montserrat', sans-serif;
-	color: rgba(146,146,146,1.00);
-	float: left;
-	width: 20%;
-	padding-left: 3%;
-	padding-right: 3%;
-	text-align: center;
-	background-color: rgba(246,246,246,1.00);
-	padding-top: 36px;
-	height: 784px;
-}
+
 /* main content of the site */
 .content .mainContent {
 	float: left;
-	width: 70%;
+	width: 95%;
 	text-align: center;
 	padding-left: 4%;
 }
-/*menubar's properties for menus in sidebar */
-.content .sidebar #menubar {
-	text-align: left;
-	color: rgba(146,146,146,1.00);
-	position: relative;
-	left: 0%;
-}
-/* Search field in sidebar */
-.content .sidebar #search {
-	width: 100%;
-	border-radius: 0px;
-	height: 42px;
-	text-align: center;
-	color: rgba(208,207,207,1.00);
-	font-size: 14px;
-	;
-	margin-bottom: 21px;
-}
+
 h2{
     color: #000000;
 }
@@ -95,7 +66,7 @@ h2{
 }
 /* Each product Information in the catalog */
 .mainContent .productRow .productInfo {
-	float: left;
+	
 	padding-left: 5%;
 	padding-right: 5%;
 	width: 22%;
@@ -150,8 +121,8 @@ h2{
   <header> 
   </header>
   <section class="offer"> 
-    <h2 class="logo">OFFER 50%</h2>
-    <p class="brand">REALLY AWESOME DISCOUNTS THIS JULY</p>
+    <h2 class="logo">OFFER PROMOTIONS</h2>
+    <p class="brand">REALLY AWESOME DISCOUNTS THIS CHRISTMAS</p>
   </section>
   <div class="content">  
     </section>
@@ -165,8 +136,8 @@ h2{
         <article class="productInfo">
           <div><img alt="sample" src="image/<?php echo htmlspecialchars($arr['img']);?>"></div>
 
-          <p class="productContent">Content holder </p>
-          <a href="detail_promo.php?id=<?php echo $arr['id']; ?>" class="btn-anim" style="display:inline-block; text-decoration:none; line-height:35px;">
+          <p class="productContent"><?php echo htmlspecialchars($arr['title']);?></p>
+          <a href="detail_promo.php?id=<?php echo $arr['id']; ?>" class="btn-anim" style="display: inline-block; text-decoration: none; line-height: 35px;">
     ดูรายละเอียด
 </a>
         </article>

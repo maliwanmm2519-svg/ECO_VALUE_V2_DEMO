@@ -43,43 +43,11 @@ $id = $_GET['id'] ?? 0;
 	overflow: auto;
 	padding-top: 29px;
 }
-/* Sidebar */
-.content .sidebar {
-	font-family: 'Montserrat', sans-serif;
-	color: rgba(146,146,146,1.00);
-	float: left;
-	width: 20%;
-	padding-left: 3%;
-	padding-right: 3%;
-	text-align: center;
-	background-color: rgba(246,246,246,1.00);
-	padding-top: 36px;
-	height: 784px;
-}
-/* main content of the site */
 .content .mainContent {
 	float: left;
-	width: 70%;
+	width: 95%;
 	text-align: center;
 	padding-left: 4%;
-}
-/*menubar's properties for menus in sidebar */
-.content .sidebar #menubar {
-	text-align: left;
-	color: rgba(146,146,146,1.00);
-	position: relative;
-	left: 0%;
-}
-/* Search field in sidebar */
-.content .sidebar #search {
-	width: 100%;
-	border-radius: 0px;
-	height: 42px;
-	text-align: center;
-	color: rgba(208,207,207,1.00);
-	font-size: 14px;
-	;
-	margin-bottom: 21px;
 }
 h2{
     color: #000000;

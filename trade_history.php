@@ -9,8 +9,14 @@
     <title>Document</title>
     <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
 </head>
+<style>
+    .card{
+            border: 1px solid white;
+            box-shadow: 0 5px 15px rgba(35, 67, 88, 0.28);
+        }
+</style>
 <body>
-    <div class="container-fluid p-3">
+    <div class="container-fluid p-4">
         <div class="card shadow rounded-4 p-4">
             <h2>ประวัติรับซื้อ</h2>
             <hr>

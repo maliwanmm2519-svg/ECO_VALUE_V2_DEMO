@@ -44,25 +44,26 @@ if(isset($_POST['login_admin'])){
         }
         .card-box{
             margin-top: 95px;
-            box-shadow: 0 4px 8px #05c595;
+            box-shadow: 0 2px 4px #0d7553;
             padding: 25px;
             border-radius: 12px;
+            height: 55vh;
         }
         .logo{
             margin-bottom: 25px;
-            font-size: 55px;
-            color: #ffffff;
-            text-shadow: 0 2px 4px #000000;
+            font-size: 60px;
+            color: #075844;
+            text-shadow: 0 2px 4px #14a071;
         }
         .btn-anim{
             transition: transform 0.18s ease;
             background: 0.18s ease;
             box-shadow: 0.18s ease;
-            width: 80px;
+            width: 85px;
         }
         .btn-anim:hover{
             transform: translateY(-4px);
-            box-shadow: 0 2px 4px #05c595;
+            box-shadow: 0 2px 4px #058fc5;
             color: #fff;
         }
         .btn-anim:active{

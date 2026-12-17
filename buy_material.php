@@ -1,5 +1,9 @@
 <?php 
 session_start();
+if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
+    header("Location: login_admin.php");
+    exit();
+}
 include("config.php");
 $id = $_GET['id'];
 
@@ -106,28 +110,33 @@ if($_SERVER['REQUEST_METHOD'] == 'GET'){
     <title>Document</title>
     <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
 </head>
+<style>
+    .card{
+            border: 1px solid white;
+            box-shadow: 0 5px 15px rgba(35, 67, 88, 0.28);
+        }
+</style>
 <body>
     <div class="container-fluid p-3">
-        <div class="card shadow rounded-4 p-4">
-            <h2>รับซื้อสินค้า</h2>
+        <div class="mb-4">
+            <h2 class="fw-bold">รับซื้อสินค้า</h2>
             <hr>
+        </div>
 
-                <h4>รายชื่อสมาชิก</h4>
-    
-            <p class="fw-bold">ID       : <?php echo $row_user['id'];?></p>
-            <p class="fw-bold">USERNAME : <?php echo $row_user['username'];?></p>
-            <p class="fw-bold">FULLNAME : <?php echo $row_user['fullname'];?></p>
-            <p class="fw-bold">PHONE : <?php echo $row_user['phone'];?></p>
-            <p class="fw-bold">POINT : <?php echo $row_user['point'];?></p>
-            <div class="mb-3"><a href="select_user.php" class="btn-solid theme-warning">ย้อนกลับ</a></div>
-            <hr>
+        <div class="card rounded-6 p-4 mb-3">
+                <h4 class="fw-bold">รายชื่อสมาชิก</h4>
+                <div class="d-flex gap-3 mb-3">
+                    <div class="form-control" style="width: 45%;"><?php echo $row_user['username'];?></div>
+                    <div class="form-control" style="width: 45%;"><?php echo $row_user['fullname'];?></div>
+                    <div class="form-control" style="width: 10%;"><?php echo $row_user['point'];?></div>
+                </div>
         </div>
     </div>
 
     <div class="container-fluid p-3">
-        <div class="card shadow rounded-4 p-4">
+        <div class="card rounded-6 p-4">
                  
-              <h2>รายชื่อสินค้า</h2>
+              <h4 class="fw-bold">รายชื่อสินค้า</h4>
             <form method="POST">
 
                 <table class="table table-hover text-center">
@@ -171,8 +180,8 @@ if($_SERVER['REQUEST_METHOD'] == 'GET'){
     <?php if(!empty($all_item)) : ?>
 
         <div class="container-fluid p-3">
-            <div class="card shadow rounded-4 p-4">
-                <h2>สรุปรายการรับซื้อ</h2>
+            <div class="card rounded-6 p-4">
+                <h4 class="fw-bold">สรุปรายการรับซื้อ</h4>
                 <hr>
 
                 <form method="POST">

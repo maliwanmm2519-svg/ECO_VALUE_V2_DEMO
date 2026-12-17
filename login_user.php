@@ -53,15 +53,18 @@ if(isset($_POST['login_user'])){
         }
         .card-box{
             margin-top: 85px;
-            box-shadow: 0 4px 8px #05c595;
+            box-shadow: 0 2px 4px #08305e;
             padding: 25px;
             border-radius: 12px;
+            height: 52vh;
         }
         .logo{
             margin-bottom: 25px;
-            font-size: 55px;
-            color: #ffffff;
-            text-shadow: 0 2px 4px #000000;
+            font-size: 50px;
+            color: #07376d;
+            font-family: 'Arial Black', 'Segoe UI', Tahoma, sans-serif;
+            letter-spacing: 2px; /* เพิ่มระยะห่างตัวอักษรให้ดูโปร่ง */
+
         }
         .btn-anim{
             transition: transform 0.18s ease;
@@ -71,7 +74,7 @@ if(isset($_POST['login_user'])){
         }
         .btn-anim:hover{
             transform: translateY(-4px);
-            box-shadow: 0 2px 4px #05c595;
+            box-shadow: 0 2px 4px #0a5ecc;
             color: #fff;
         }
         .btn-anim:active{
@@ -80,8 +83,9 @@ if(isset($_POST['login_user'])){
     </style>
 </head>
 <body>
+    <br>
     <div class="row justify-content-center">
-    <div class="container" style="max-width: 35%">
+        <div class="container" style="max-width: 35%">
             <div class="card-box">
                 <div class="md-9">
                     <center><h1 class="logo fw-bold">ECO VALUE</h1></center>
@@ -108,23 +112,25 @@ if(isset($_POST['login_user'])){
                 <div class="mb-4">
                     <label for="submit" class="col-2 col-form-label"></label>
                     <div class="col-8">
-                        <input type="submit" class="btn-solid btn-anim" name="login_user" style="background: #e4e4e4;" value="เข้าสู่ระบบ">&nbsp;&nbsp;&nbsp;&nbsp;
+                        <input type="submit" class="btn-solid btn-anim" name="login_user" style="background: #023aa1; color: #ffffff;" value="เข้าสู่ระบบ">&nbsp;&nbsp;&nbsp;&nbsp;
                         <a href="homepage.php" class="btn-solid  btn-anim" style="background: #dadada;">ยกเลิก</a>
                     </div>
                 </div>
-            
-                <div class="mb-4">
-                    <label for="submit" class="col-2 col-form-label"></label>
-                    <div class="col-8">
-                        <a href="register.php">สมัครสมาชิก</a>&nbsp;&nbsp;&nbsp;&nbsp;
-                        <a href="forgot_password.php">ลืมรหัสผ่าน?</a>
-                    </div>
-                </div></center>
+                </center>
             </form>
 
                 </div>
             </div>
         </div>
+                <center>
+                <div class="mb-4">
+                    <label for="submit" class="col-2 col-form-label"></label>
+                    <div class="col-8">
+                        <a href="register.php">สมัครสมาชิก</a>&nbsp;|
+                        <a href="forgot_password.php">ลืมรหัสผ่าน?</a>
+                    </div>
+                </div>
+                </center>
     </div>
 </body>
 </html>

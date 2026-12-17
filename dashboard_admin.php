@@ -1,4 +1,10 @@
-<?php include("config.php");
+<?php 
+session_start();
+if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
+    header("Location: login_admin.php");
+    exit();
+}
+include("config.php");
 
 $sql = "SELECT SUM(total) FROM buy_log";
 $res = $conn->query($sql);

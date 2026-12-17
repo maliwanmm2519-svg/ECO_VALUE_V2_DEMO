@@ -59,15 +59,15 @@ if(isset($_POST['reset_password'])){
         }
         .card-box{
             margin-top: 85px;
-            box-shadow: 0 4px 8px #05c595;
+            box-shadow: 0 2px 4px #08305e;
             padding: 25px;
             border-radius: 12px;
         }
         .logo{
             margin-bottom: 25px;
-            font-size: 55px;
-            color: #ffffff;
-            text-shadow: 0 2px 4px #000000;
+            font-size: 50px;
+            color: #032a57;
+            font-family: 'Arial Black', 'Segoe UI', Tahoma, sans-serif;
         }
         .btn-anim{
             transition: transform 0.18s ease;
@@ -77,7 +77,7 @@ if(isset($_POST['reset_password'])){
         }
         .btn-anim:hover{
             transform: translateY(-4px);
-            box-shadow: 0 2px 4px #05c595;
+            box-shadow: 0 2px 4px #044ba8;
             color: #fff;
         }
         .btn-anim:active{
@@ -90,7 +90,7 @@ if(isset($_POST['reset_password'])){
     <div class="container" style="max-width: 35%">
             <div class="card-box">
                 <div class="md-9">
-                    <center><h1 class="logo fw-bold">ECO VALUE</h1></center>
+                    <center><h1 class="logo fw-bold">รีเซ็ทรหัสผ่าน</h1></center>
 
                 <form action="" method="POST">
                 
@@ -121,8 +121,8 @@ if(isset($_POST['reset_password'])){
                 <div class="mb-4">
                     <label for="submit" class="col-2 col-form-label"></label>
                     <div class="col-8">
-                        <input type="submit" class="btn-solid btn-anim" name="reset_password" style="background: #e4e4e4;" value="ยืนยัน">&nbsp;&nbsp;&nbsp;&nbsp;
-                        <a href="#.php" class="btn-solid  btn-anim" style="background: #dadada;">ยกเลิก</a>
+                        <input type="submit" class="btn-solid btn-anim" name="reset_password" style="background: #0a2d6e; color: #fff;" value="ยืนยัน">&nbsp;&nbsp;&nbsp;&nbsp;
+                        <input type="reset" class="btn-solid btn-anim" name="reset" style="background: #e4e4e4;" value="ยกเลิก">
                     </div>
                 </div>
                </center>

@@ -58,15 +58,14 @@ if(isset($_POST['submit'])){
         }
         .card-box{
             margin-top: 25px;
-            box-shadow: 0 4px 8px #05c595;
+            box-shadow: 0 2px 4px #05458f;
             padding: 25px;
             border-radius: 12px;
         }
         .logo{
             margin-bottom: 25px;
             font-size: 55px;
-            color: #ffffff;
-            text-shadow: 0 2px 4px #000000;
+            color: #032d7a;
         }
         .btn-anim{
             transition: transform 0.18s ease;
@@ -76,7 +75,7 @@ if(isset($_POST['submit'])){
         }
         .btn-anim:hover{
             transform: translateY(-4px);
-            box-shadow: 0 2px 4px #05c595;
+            box-shadow: 0 2px 4px #1050da;
             color: #fff;
         }
         .btn-anim:active{
@@ -89,7 +88,7 @@ if(isset($_POST['submit'])){
     <div class="container" style="max-width: 55%">
             <div class="card-box">
                 <div class="md-9">
-                    <center><h1 class="logo fw-bold">ECO VALUE</h1></center>
+                    <center><h1 class="logo fw-bold">สมัครสมาชิกใหม่</h1></center>
 
                 <form action="" method="POST">
                 
@@ -141,7 +140,7 @@ if(isset($_POST['submit'])){
                 <div class="mb-4">
                     <label for="submit" class="col-2 col-form-label"></label>
                     <div class="col-8">
-                        <input type="submit" class="btn-solid btn-anim" name="submit" style="background: #e4e4e4;" value="ยืนยัน">&nbsp;&nbsp;&nbsp;&nbsp;
+                        <input type="submit" class="btn-solid btn-anim" name="submit" style="background: #032d7a; color: #fff;" value="ยืนยัน">&nbsp;&nbsp;&nbsp;&nbsp;
                         <a href="login_user.php" class="btn-solid  btn-anim" style="background: #dadada;">ยกเลิก</a>
                     </div>
                 </div>

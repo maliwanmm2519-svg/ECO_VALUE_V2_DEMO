@@ -12,11 +12,21 @@ $res = $conn->query($sql);
     <title>Document</title>
     <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
 </head>
+<style>
+    .card{
+            border: 1px solid white;
+            box-shadow: 0 5px 15px rgba(35, 67, 88, 0.28);
+        }
+</style>
 <body>
-    <div class="container-fluid p-3">
-        <div class="card shadow rounded-4 p-4">
-            <h2>เลือกสมาชิกเพื่อรับซื้อสินค้า</h2>
-            <hr>
+    <div class="container-fluid p-4 mb-3">
+
+       <div class="mb-4">
+        <h2 class="fw-bold">เลือกสมาชิกเพื่อรับซื้อสินค้า</h2>
+        <hr>
+       </div>
+        <div class="card rounded-6 p-4">
+            
             <input type="text" id="search" onkeyup="searchTable()" class="form-control" placeholder="ค้นหา . . . . . ">
             <hr>
             <table id="myTable" class="table table-hover text-center">

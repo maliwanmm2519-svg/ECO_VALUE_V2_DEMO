@@ -1,5 +1,10 @@
 <?php
 session_start();
+if(!isset($_SESSION['id'])){
+    header("Location:login_user.php");
+    exit();
+}
+
 $id = $_SESSION['id'] ?? ($_GET['id'] ?? 0);
 include("config.php");
 
