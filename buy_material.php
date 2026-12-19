@@ -53,7 +53,7 @@ if(isset($_POST['calculate'])){
     $_SESSION['buy_user'] = $id;
 }
 if(isset($_POST['submit'])){
-    if(!empty($_SESSION['buy_all_item']) && $_SESSION['buy_user'] == $id){
+    if(!empty($_SESSION['buy_all_item'])){
 
     $all_item = $_SESSION['buy_all_item'];
     $total_price = $_SESSION['buy_total_price'];
