@@ -16,7 +16,7 @@ if(isset($_POST['calculate'])){
     $total_price = 0;
     $total_weight = 0;
     $total_point = 0;
-    $all_item[] = [];
+    $all_item = [];
     
     $sql = "SELECT * FROM material ORDER BY buy_price ASC";
     $res = $conn->query($sql);
