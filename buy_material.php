@@ -28,9 +28,9 @@ if(isset($_POST['calculate'])){
     if(is_numeric($weight) && $weight > 0){
        $weight = round($weight,2);
        $price = $row_material['buy_price'];
-       $sum = round($weight * $price,2);
+       $total = round($weight * $price,2);
 
-       $total_price = round($total_price + $sum,2);
+       $total_price = round($total_price + $total,2);
        $total_weight = round($total_weight + $weight,2);
        
        $point = floor($total_price / 10) - $total_point;
@@ -41,7 +41,7 @@ if(isset($_POST['calculate'])){
         "material_name" => $row_material['material_name'],
         "weight" => $weight,
         "price" => $price,
-        "total" => $sum,
+        "total" => $total,
         "point" => $point
        ];
     }
@@ -95,12 +95,7 @@ if(isset($_POST['submit'])){
     header("Location: select_user.php");
     exit();
 }
-if($_SERVER['REQUEST_METHOD'] == 'GET'){
-    unset($_SESSION['buy_all_item']);
-    unset($_SESSION['buy_total_price']);
-    unset($_SESSION['buy_total_point']);
-    unset($_SESSION['buy_user']);
-}
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
