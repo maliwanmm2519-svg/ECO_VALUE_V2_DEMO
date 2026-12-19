@@ -113,15 +113,6 @@ if(isset($_POST['submit'])){
 
 }
 
-
-if($_SERVER['REQUEST_METHOD'] == 'GET'){
-
-    unset($_SESSION['sell_all_item']);
-    unset($_SESSION['sell_total_price']);
-    unset($_SESSION['sell_total_cost']);
-    unset($_SESSION['sell_total_profit']);
-
-}
 ?>
 <!DOCTYPE html>
 <html lang="th">
